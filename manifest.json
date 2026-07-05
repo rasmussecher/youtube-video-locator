@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Video Locator",
+  "name": "Video Locator for YouTube",
   "description": "Jump from any YouTube video to its place in the creator's Videos tab — auto-scrolled and highlighted.",
   "version": "1.0.0",
+  "homepage_url": "https://github.com/rasmussecher/youtube-video-locator",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

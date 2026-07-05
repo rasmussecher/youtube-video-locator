@@ -1,7 +1,7 @@
 // @ts-check
 
 /**
- * YouTube Video Locator — content script.
+ * Video Locator for YouTube — content script.
  *
  * On watch pages, remembers the current video (per tab, in sessionStorage)
  * and injects a "Find in Videos" pill next to the channel owner row. On that
@@ -206,7 +206,7 @@
 
   /** @param {unknown} error */
   function logError(error) {
-    console.error("[YouTube Video Locator]", error);
+    console.error("[Video Locator for YouTube]", error);
   }
 
   /** @returns {boolean} */

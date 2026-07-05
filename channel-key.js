@@ -2,7 +2,7 @@
 "use strict";
 
 /**
- * Channel-identity normalization for YouTube Video Locator.
+ * Channel-identity normalization for Video Locator for YouTube.
  *
  * YouTube exposes a channel under several URL forms: "/@handle",
  * "/channel/UC…", and the legacy "/c/Name" and "/user/Name". This file turns

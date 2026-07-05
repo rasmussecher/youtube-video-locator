@@ -1,5 +1,5 @@
 /*
- * YouTube Video Locator — injected UI.
+ * Video Locator for YouTube — injected UI.
  *
  * Every selector is namespaced with `yvl-` to stay clear of YouTube's own
  * styles. `!important` appears only on the few properties that must survive

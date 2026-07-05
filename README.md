@@ -35,11 +35,16 @@ series.
 
 ## Install
 
+<!-- Once the Chrome Web Store listing is live, link it here:
+     **From the Chrome Web Store**: <store link> (installs with auto-updates) -->
+
 1. Clone or download this repository.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the repository root.
 
-No build step — the repo root is the extension.
+No build step — the repo root is the extension. It shows up as *Video Locator
+for YouTube* (store naming rules discourage leading with a trademark; the
+repo keeps its descriptive name).
 
 > **Why does Chrome warn about "Read and change your data on
 > www.youtube.com"?** That's the standard notice for any extension containing
@@ -110,7 +115,11 @@ compile:
 npm ci          # dev tooling only (TypeScript); the extension has no dependencies
 npm run check   # tsc --noEmit over the content scripts
 npm test        # unit tests for the channel-URL normalization (node:test)
+npm run pack    # zip of the runtime files only, for Chrome Web Store upload
 ```
+
+Chrome Web Store submission notes (listing copy, privacy-form answers,
+screenshots) live in [`store/`](store/listing.md).
 
 CI runs the same checks plus a manifest validation on every push. The unit
 tests are executed rather than type-checked: they reach `channel-key.js`

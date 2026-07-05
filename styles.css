@@ -3,7 +3,7 @@
  *
  * Every selector is namespaced with `yvl-` to stay clear of YouTube's own
  * styles. `!important` appears only on the few properties that must survive
- * the page's stylesheets (outline, z-index).
+ * the page's stylesheets (z-index).
  */
 
 /* --- "Find in Videos" pill — mirrors YouTube's native pill buttons ------ */
@@ -58,26 +58,37 @@ html:not([dark]) .yvl-pill:focus-visible {
 
 /* --- Highlight on the located video card -------------------------------- */
 
+/*
+ * Mimics YouTube's own "recently watched" treatment: the whole card gets a
+ * filled, rounded background instead of a border. The box-shadow is a solid
+ * spread of the same color, extending the fill a little beyond the card the
+ * way YouTube's native fill does. No !important here — these properties are
+ * animated, and !important inside a class would override the keyframes.
+ */
 .yvl-highlight {
-  outline: 3px solid #3ea6ff !important;
-  border-radius: 12px;
+  background-color: rgba(62, 166, 255, 0.22);
+  box-shadow: 0 0 0 8px rgba(62, 166, 255, 0.22);
+  border-radius: 8px;
   /* 4 × 2s cycles — keep in sync with CONFIG.highlightSettleMs in content.js. */
   animation: yvl-pulse 2s ease-in-out 4;
 }
 
 .yvl-highlight-settled {
-  outline: 3px solid rgba(62, 166, 255, 0.5) !important;
-  border-radius: 12px;
+  background-color: rgba(62, 166, 255, 0.16);
+  box-shadow: 0 0 0 8px rgba(62, 166, 255, 0.16);
+  border-radius: 8px;
 }
 
 @keyframes yvl-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(62, 166, 255, 0);
+    background-color: rgba(62, 166, 255, 0.16);
+    box-shadow: 0 0 0 8px rgba(62, 166, 255, 0.16);
   }
 
   50% {
-    box-shadow: 0 0 0 12px rgba(62, 166, 255, 0.3);
+    background-color: rgba(62, 166, 255, 0.4);
+    box-shadow: 0 0 0 8px rgba(62, 166, 255, 0.4);
   }
 }
 

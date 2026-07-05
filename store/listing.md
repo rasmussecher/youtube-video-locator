@@ -28,11 +28,9 @@ Web Store. Field names below match the developer dashboard.
 - **Store icon**: upload `icons/icon128.png`.
 - **Screenshots** (1280×800 JPEG, in this folder):
   1. `screenshot-1-pill.jpg` — the "Find in Videos" pill on a watch page.
-  2. `screenshot-2-highlight.jpg` — the located video highlighted in the grid.
-  The current captures show a Danish YouTube locale under an English listing —
-  not a violation, but retaking them with YouTube set to English is
-  recommended before first submission (it's the kind of mismatch a reviewer
-  can flag as unclear).
+  2. `screenshot-2-highlight.jpg` — that same video found and highlighted in
+     the channel's Videos grid, with the confirmation toast.
+  Captured on live youtube.com in English, dark theme, at exactly 1280×800.
 - **Promo tile (440×280)**: optional; skip at launch.
 
 ### Description (paste as-is)

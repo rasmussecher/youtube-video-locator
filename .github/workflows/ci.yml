@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Syntax-check content scripts
+        run: |
+          node --check channel-key.js
+          node --check content.js
+      - name: Validate manifest
+        run: |
+          node -e "
+            const manifest = require('./manifest.json');
+            const assert = require('node:assert/strict');
+            assert.equal(manifest.manifest_version, 3);
+            const fs = require('node:fs');
+            const files = [...manifest.content_scripts.flatMap(s => [...s.js, ...s.css]), ...Object.values(manifest.icons)];
+            for (const file of files) assert.ok(fs.existsSync(file), file + ' is referenced but missing');
+          "
+      - name: Type-check
+        run: npm run check
+      - name: Unit tests
+        run: npm test

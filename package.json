@@ -1,0 +1,16 @@
+{
+  "name": "youtube-video-locator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dev tooling for the YouTube Video Locator extension. The extension itself has no build step — the repo root loads directly as unpacked.",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

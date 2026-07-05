@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "types": []
+  },
+  // test/ is deliberately excluded: the suite exercises channel-key.js through
+  // its runtime globalThis export, which strict checkJs can't follow without
+  // noisy casts. `npm test` is the tests' gate; this config gates the runtime.
+  "include": ["channel-key.js", "content.js"]
+}

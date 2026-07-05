@@ -1,0 +1,140 @@
+/*
+ * YouTube Video Locator — injected UI.
+ *
+ * Every selector is namespaced with `yvl-` to stay clear of YouTube's own
+ * styles. `!important` appears only on the few properties that must survive
+ * the page's stylesheets (outline, z-index).
+ */
+
+/* --- "Find in Videos" pill — mirrors YouTube's native pill buttons ------ */
+
+.yvl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  margin-left: 8px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.yvl-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.yvl-pill:focus-visible {
+  outline: 2px solid #f1f1f1;
+  outline-offset: 2px;
+}
+
+.yvl-pill svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* YouTube marks dark mode with a `dark` attribute on <html>. */
+html:not([dark]) .yvl-pill {
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
+}
+
+html:not([dark]) .yvl-pill:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+html:not([dark]) .yvl-pill:focus-visible {
+  outline-color: #0f0f0f;
+}
+
+/* --- Highlight on the located video card -------------------------------- */
+
+.yvl-highlight {
+  outline: 3px solid #3ea6ff !important;
+  border-radius: 12px;
+  /* 4 × 2s cycles — keep in sync with CONFIG.highlightSettleMs in content.js. */
+  animation: yvl-pulse 2s ease-in-out 4;
+}
+
+.yvl-highlight-settled {
+  outline: 3px solid rgba(62, 166, 255, 0.5) !important;
+  border-radius: 12px;
+}
+
+@keyframes yvl-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(62, 166, 255, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px rgba(62, 166, 255, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yvl-highlight {
+    animation: none;
+  }
+}
+
+/* --- Toast --------------------------------------------------------------- */
+
+.yvl-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 380px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: #212121;
+  color: #f1f1f1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Long unbreakable titles must wrap instead of widening the toast. */
+.yvl-toast__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.yvl-toast__action {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: #3ea6ff;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.yvl-toast__action:hover {
+  background: rgba(62, 166, 255, 0.15);
+}
+
+.yvl-toast__action:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: 2px;
+}

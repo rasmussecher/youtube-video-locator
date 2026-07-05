@@ -5,7 +5,7 @@
   "description": "Dev tooling for the Video Locator for YouTube extension. The extension itself has no build step — the repo root loads directly as unpacked.",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node --test test/",
+    "test": "node --test",
     "pack": "mkdir -p dist && rm -f \"dist/video-locator-for-youtube-$npm_package_version.zip\" && zip -q \"dist/video-locator-for-youtube-$npm_package_version.zip\" manifest.json channel-key.js content.js styles.css icons/icon16.png icons/icon48.png icons/icon128.png && unzip -l \"dist/video-locator-for-youtube-$npm_package_version.zip\""
   },
   "engines": {

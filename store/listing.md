@@ -31,7 +31,9 @@ Web Store. Field names below match the developer dashboard.
   2. `screenshot-2-highlight.jpg` — that same video found and highlighted in
      the channel's Videos grid, with the confirmation toast.
   Captured on live youtube.com in English, dark theme, at exactly 1280×800.
-- **Promo tile (440×280)**: optional; skip at launch.
+- **Promo tiles** (JPEG, no alpha, in this folder):
+  - Small promo tile (440×280): `promo-small-440x280.jpg`
+  - Marquee promo tile (1400×560): `promo-marquee-1400x560.jpg`
 
 ### Description (paste as-is)
 

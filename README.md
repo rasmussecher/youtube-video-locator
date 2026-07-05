@@ -11,9 +11,9 @@ grid until it finds that exact video, and highlights it — so the uploads
 before and after it are right there, ready for picking the next part of a
 series.
 
-<!-- Screenshot placeholder: add a capture of the highlighted card on a
-     channel's Videos tab here, e.g.
-     ![The found video highlighted in the Videos grid](docs/screenshot.png) -->
+!["Find in Videos" pill in the channel row of a watch page](docs/screenshot-pill.png)
+
+![The remembered video found and highlighted in the channel's Videos grid](docs/screenshot-highlight.png)
 
 ## How it works
 

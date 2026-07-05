@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/rasmussecher/youtube-video-locator/actions/workflows/ci.yml/badge.svg)](https://github.com/rasmussecher/youtube-video-locator/actions/workflows/ci.yml)
 
+![Video Locator for YouTube — one click from any video to its exact spot in the creator's uploads](store/promo-marquee-1400x560.jpg)
+
 A tiny Chrome extension (Manifest V3) that answers one question: *where does
 the video I'm watching sit in this creator's upload history?*
 
@@ -11,9 +13,9 @@ grid until it finds that exact video, and highlights it — so the uploads
 before and after it are right there, ready for picking the next part of a
 series.
 
-!["Find in Videos" pill in the channel row of a watch page](docs/screenshot-pill.png)
+!["Find in Videos" pill in the channel row of a watch page](docs/screenshot-pill.jpg)
 
-![The remembered video found and highlighted in the channel's Videos grid](docs/screenshot-highlight.png)
+![The remembered video found in the channel's Videos grid, highlighted with a filled blue card and a confirmation toast](docs/screenshot-highlight.jpg)
 
 ## How it works
 
